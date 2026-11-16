@@ -83,7 +83,7 @@ function Panel({
 function BrandDisc() {
   return (
     <span className="mx-auto flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[9px] font-semibold text-white">
-      F
+      M
     </span>
   );
 }
@@ -178,7 +178,7 @@ function AlertCard() {
         <p className="text-[9px] font-semibold text-[#0F172A]">
           3/10 — order 1042, table 7
         </p>
-        <p className="mt-0.5 text-[8px] text-[#64748B]">Tagged: Food was cold</p>
+        <p className="mt-0.5 text-[8px] text-[#64748B]">Tagged: Burger was cold</p>
       </div>
 
       <div className="mt-2 rounded-lg bg-brand py-1.5 text-center text-[9px] font-semibold text-white">
@@ -255,19 +255,18 @@ export default function SetupStrip({ qr }: { qr: QrMatrix }) {
           <div className="max-w-2xl">
             <p className="text-[14px] font-medium text-[#64748B]">Setting up</p>
             <h2 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-[44px]">
-              Live tonight. Nothing to buy.
+              LIVE TONIGHT. NOTHING TO BUY
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-[#64748B]">
-              Print the kit, stand a card on each table, and you&apos;re taking
-              feedback by tonight&apos;s service. No chips, no app, no hardware.
+              Print the kit, place a card on each table and start collecting feedback
+              tonight. No chips, no apps, no hardware.
             </p>
             {/* One line, not a panel: the till link is an ACCELERATOR for the owners
                 who have Square, and must not read as a requirement for everyone else —
                 the whole point of this section is "nothing to buy, nothing to set up". */}
             <p className="mt-3 text-[15px] leading-relaxed text-[#64748B]">
-              On Square? Connect your till in one click — no key, no developer — and
-              bring your menu across with it. Every score then arrives knowing what was
-              on the plate.
+              Using Square? Connect your till in one click and import your menu. Every
+              score then arrives linked directly to the order.
             </p>
           </div>
         </Reveal>
@@ -314,8 +313,7 @@ export default function SetupStrip({ qr }: { qr: QrMatrix }) {
               </h3>
               <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[#64748B]">
                 Load the same link onto a reusable NFC chip and guests just tap their
-                phone to the table — no camera, no app. Buy the chips once; they last
-                for years.
+                phone to the table. No camera, no app.
               </p>
             </div>
           </div>

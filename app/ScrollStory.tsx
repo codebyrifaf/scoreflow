@@ -34,29 +34,27 @@ const RATINGS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 const STEPS = [
   {
-    // ⚠️ This line USED to read "…no QR to squint at". That was written when the
-    // product was NFC-only — and M30 then made the printable QR kit the flagship
-    // way to go live (no hardware to buy). The page was disparaging its own best
-    // feature. It now names both, QR first, because QR is the one that gets a
-    // restaurant live tonight.
-    title: "It starts with a scan.",
-    copy: "A guest scans the QR card on the table — or taps an NFC chip, if you prefer. The form opens instantly: no app, no sign-up.",
+    // Names BOTH ways in — the NFC tap and the QR scan — so no restaurant thinks it
+    // needs hardware to start (the printable QR kit gets them live tonight). This
+    // step's copy is the owner's own wording, as are the four below.
+    title: "It starts with a tap.",
+    copy: "Guests tap the NFC chip or scan the QR card. The form opens instantly, no app, no sign up.",
   },
   {
     title: "Ten seconds. No typing.",
-    copy: "They score the meal out of ten and tap a couple of reasons. That's the whole thing — which is why they actually finish it.",
+    copy: "AI-powered suggestions tailored to each customer's chosen score and order. Quick, easy and personalised for every customer.",
   },
   {
     title: "Every guest is invited to review you.",
-    copy: "Including the unhappy ones. Hiding the review link from people who didn't enjoy it is review gating — against Google's rules, and against UK law. We don't do it, and we never will.",
+    copy: "Every customer gets the opportunity to share their experience and leave an honest review. Genuine customer feedback straight to your team.",
   },
   {
-    title: "If someone's unhappy, you know now.",
-    copy: "An email reaches you within seconds — while they're still at the table, still holding the bill. That's the difference between a fixed meal and a one-star review.",
+    title: "Unhappy guests? You'll know instantly.",
+    copy: "An email arrives within seconds, while they're still at the table. Giving you the chance to put things right before it becomes a one-star review.",
   },
   {
     title: "And it all lands on your dashboard.",
-    copy: "Every score, every comment, every table. What's going wrong, and whether you're fixing it.",
+    copy: "Every score, every comment, every table; all in one dashboard. Spot what's going wrong, track what's being done and see where you're improving.",
   },
 ];
 
@@ -133,7 +131,7 @@ function FormScreen({ picked }: { picked: boolean }) {
           What could be better?
         </p>
         <div className="mt-1.5 flex flex-wrap gap-1">
-          {["Slow service", "Food was cold", "Too pricey"].map((t, i) => (
+          {["Slow service", "Burger was cold", "Steak was too expensive"].map((t, i) => (
             <span
               key={t}
               className={`rounded-full px-2 py-1 text-[9px] font-medium ${
@@ -262,7 +260,7 @@ function AlertScreen() {
             3/10 — order 1042, table 7
           </p>
           <p className="mt-0.5 text-[9px] text-[#64748B]">
-            Tagged: Food was cold
+            Tagged: Burger was cold
           </p>
         </div>
 
@@ -308,7 +306,7 @@ function DashboardScreen() {
             <p className="truncate text-[9px] font-semibold text-[#0F172A]">
               Order 1042 · Table 7
             </p>
-            <p className="truncate text-[9px] text-[#64748B]">Food was cold</p>
+            <p className="truncate text-[9px] text-[#64748B]">Burger was cold</p>
           </div>
         </div>
       </div>

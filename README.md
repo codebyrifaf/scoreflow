@@ -168,7 +168,7 @@ app/
 lib/                    the rules: auth guards, menu, chips, POS orders, Square, email, AI
 prisma/                 schema and migrations
 docs/                   owner-facing integration guide, and the POS survey
-marketing/              generated sales deck and the real-UI assets it uses
+marketing/assets/       real-UI screenshots shown in this README
 scripts/                operator and database helpers
 ```
 
@@ -214,4 +214,3 @@ In active development, built one milestone at a time.
 
 - [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) — architecture and conventions in depth
 - [`docs/POS_INTEGRATION.md`](docs/POS_INTEGRATION.md) — the guide an owner hands to whoever runs their till
-- [`marketing/README.md`](marketing/README.md) — the generated sales deck
