@@ -53,14 +53,22 @@ export default function HeroPhone() {
       <div ref={parallaxRef} className="will-change-transform">
         <PhoneFrame className="mx-auto">
           <div className="flex h-[498px] flex-col px-5 py-6">
-            {/* Restaurant header */}
+            {/* Restaurant header. A placeholder restaurant, so the asterisk and the
+                note under it tell the visitor this top of the page becomes THEIR name
+                and logo (Settings → Logo). The round badge is the first letter of the
+                name — exactly what the real page shows when no logo is uploaded. */}
             <div className="flex flex-col items-center gap-1.5 text-center">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-base font-semibold text-white">
-                F
+                M
               </span>
-              <span className="text-[15px] font-semibold text-[#0F172A]">
-                Fucco
-              </span>
+              <div className="flex flex-col items-center">
+                <span className="text-[15px] font-semibold text-[#0F172A]">
+                  My Restaurant*
+                </span>
+                <span className="text-[10px] font-medium text-[#94A3B8]">
+                  *Fully customisable to your logo
+                </span>
+              </div>
               <span className="rounded-full border border-[#E2E8F0] px-2.5 py-0.5 text-[11px] font-medium text-[#64748B]">
                 Table 7
               </span>

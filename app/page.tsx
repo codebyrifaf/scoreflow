@@ -62,7 +62,7 @@ import SetupStrip from "./landing/SetupStrip";
 import PlatformRow from "./landing/PlatformRow";
 import ProofCards from "./landing/ProofCards";
 import GatingCompare from "./landing/GatingCompare";
-import { CONTAINER, SECTION, BTN_DARK, BTN_LIGHT, TRIAL_DAYS } from "./landing/tokens";
+import { CONTAINER, SECTION, BTN_DARK, BTN_LIGHT, TRIAL_DAYS, SITE_PROMISE } from "./landing/tokens";
 import BrandLogo from "./BrandLogo";
 import { appUrl } from "@/lib/app-url";
 import { qrMatrix } from "@/lib/qr";
@@ -235,17 +235,16 @@ export default function Home() {
             </span>
           </h1>
 
-          {/* ⚠️ This used to read "…by tapping a chip on the table" — which sold NFC
-              hardware (a purchase, and a chore to program) as the way in. Since M30 the
-              honest and far easier answer is a printed QR card, so that's what leads.
-              NFC is still offered; it's just no longer the price of entry. */}
+          {/* The promise under the headline: ScoreFlow as ONE place to understand both
+              the customers and the restaurant's performance. (It used to describe the
+              mechanics — "Guests scan the card on the table…".) The text lives in
+              landing/tokens.ts, shared with the site description in app/layout.tsx
+              (what Google and shared links show), so the two always match. */}
           <p
             className="animate-rise mx-auto mt-6 max-w-xl text-[18px] leading-relaxed text-[#64748B] sm:text-[19px]"
             style={{ "--rise-delay": "180ms" } as React.CSSProperties}
           >
-            Guests scan the card on the table and rate their meal out of ten. If
-            someone&apos;s unhappy, you get an email in seconds — while they&apos;re
-            still sitting there.
+            {SITE_PROMISE}
           </p>
 
           {/* On a phone these stack: a full-width primary button (a proper thumb
@@ -289,9 +288,7 @@ export default function Home() {
             <br className="sm:hidden" />
             <span className="whitespace-nowrap">Ten seconds per guest</span>
             <span aria-hidden="true">&nbsp;·&nbsp;</span>
-            <span className="whitespace-nowrap">
-              {TRIAL_DAYS} days free, no card
-            </span>
+            <span className="whitespace-nowrap">{TRIAL_DAYS} days free</span>
           </p>
 
           <div className="mt-16 sm:mt-20">
@@ -387,7 +384,7 @@ export default function Home() {
 
           <Reveal delay={200}>
             <p className="mt-10 text-center text-[14px] text-[#64748B]">
-              {TRIAL_DAYS} days free, no card required. Prices exclude VAT.
+              {TRIAL_DAYS} days free. Prices exclude VAT.
             </p>
           </Reveal>
         </div>
@@ -475,8 +472,8 @@ export default function Home() {
               Put it on the table.
             </h2>
             <p className="mx-auto mt-5 max-w-md text-[17px] leading-relaxed text-[#64748B]">
-              {TRIAL_DAYS} days free. No card. The next unhappy guest tells you
-              instead of Google.
+              {TRIAL_DAYS} days free. The next unhappy guest tells you instead of
+              Google.
             </p>
             <div className="mt-9">
               <Link href="/signup" className={`w-full sm:w-auto ${BTN_DARK}`}>

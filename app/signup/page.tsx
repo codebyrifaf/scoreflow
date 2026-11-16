@@ -35,7 +35,7 @@ export default async function SignupPage() {
             Start your free trial
           </h1>
           <p className="mt-2 text-[15px] text-[#64748B]">
-            {TRIAL_DAYS} days free. No card needed.
+            {TRIAL_DAYS} days free.
           </p>
         </header>
 

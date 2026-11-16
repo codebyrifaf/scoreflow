@@ -401,7 +401,7 @@ export default function PitchPage() {
               {TRIAL_DAYS} days free.
             </SlideTitle>
             <SlideBody dark>
-              No card. Cancel whenever. Prices exclude VAT.
+              Cancel whenever. Prices exclude VAT.
             </SlideBody>
           </div>
 

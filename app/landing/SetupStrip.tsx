@@ -171,7 +171,7 @@ function AlertCard() {
       </div>
 
       <p className="mt-2 text-[10px] font-semibold leading-snug text-[#0F172A]">
-        Fucco: an unhappy diner (3/10)
+        My Restaurant: an unhappy diner (3/10)
       </p>
 
       <div className="mt-1.5 rounded-lg bg-[#F1F5F9] p-1.5">

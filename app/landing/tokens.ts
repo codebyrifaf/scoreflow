@@ -26,3 +26,12 @@ export const BTN_LIGHT =
 
 /** Days of free trial. Quoted in the hero, the pricing cards and the close. */
 export const TRIAL_DAYS = 14;
+
+/**
+ * The promise under the hero headline — AND the site description that Google shows
+ * in search results and WhatsApp/LinkedIn show on a shared link (app/layout.tsx).
+ * One string used in both places, so the page and its description can never drift
+ * apart. Worded by the owner; keep it word-for-word.
+ */
+export const SITE_PROMISE =
+  "Understand your customers and your restaurant's performance in one place. ScoreFlow connects customer ratings with real time data to uncover insights, highlight problems and help you make smarter business decisions.";

@@ -546,7 +546,7 @@ def build():
          Inches(0.4), 15, color=RGBColor(0xB0, 0xB0, 0xB6))
     # Kept to one line each — the longer single string wrapped onto two lines and
     # collided with the VAT note underneath.
-    text(s12, "14 days free · no card", Inches(8.5), Inches(4.45), Inches(3.5),
+    text(s12, "14 days free", Inches(8.5), Inches(4.45), Inches(3.5),
          Inches(0.4), 15, color=AMBER)
     text(s12, "Cancel whenever. Prices exclude VAT.", Inches(8.5), Inches(4.95),
          Inches(3.5), Inches(0.3), 12, color=RGBColor(0x8E, 0x8E, 0x93))

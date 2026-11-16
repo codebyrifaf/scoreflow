@@ -67,9 +67,9 @@ function ScreenHeader() {
   return (
     <div className="flex flex-col items-center gap-1 text-center">
       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-[13px] font-semibold text-white">
-        F
+        M
       </span>
-      <span className="text-[13px] font-semibold text-[#0F172A]">Fucco</span>
+      <span className="text-[13px] font-semibold text-[#0F172A]">My Restaurant</span>
       <span className="rounded-full border border-[#E2E8F0] px-2 py-0.5 text-[9px] font-medium text-[#64748B]">
         Table 7
       </span>
@@ -187,11 +187,11 @@ function ThankYouScreen() {
         Thank you — we hear you
       </p>
       <p className="text-[10px] leading-relaxed text-[#64748B]">
-        We&apos;re sorry your experience at Fucco fell short.
+        We&apos;re sorry your experience at My Restaurant fell short.
       </p>
 
       <p className="w-full rounded-lg bg-[#F1F5F9] px-3 py-1.5 text-[9px] leading-relaxed text-[#334155]">
-        What you told us has gone straight to the Fucco team so they can put it
+        What you told us has gone straight to the My Restaurant team so they can put it
         right.
       </p>
 
@@ -254,7 +254,7 @@ function AlertScreen() {
         </div>
 
         <p className="mt-2.5 text-[11px] font-semibold leading-snug text-[#0F172A]">
-          Fucco: an unhappy diner (3/10)
+          My Restaurant: an unhappy diner (3/10)
         </p>
 
         <div className="mt-2 rounded-lg bg-[#F1F5F9] p-2">
@@ -287,7 +287,7 @@ function DashboardScreen() {
   const bars = [7.8, 8.2, 6.9, 8.8, 9.1, 8.4, 8.9];
   return (
     <div className="flex h-full flex-col px-4 py-5">
-      <p className="text-[13px] font-semibold text-[#0F172A]">Fucco</p>
+      <p className="text-[13px] font-semibold text-[#0F172A]">My Restaurant</p>
       <p className="text-[10px] text-[#64748B]">Feedback dashboard</p>
 
       {/* Needs attention — the worklist, which is what an owner actually opens. */}

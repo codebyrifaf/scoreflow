@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { appUrl } from "@/lib/app-url";
 import { introDecisionScript } from "@/lib/opening-intro";
+import { SITE_PROMISE } from "./landing/tokens";
 import OpeningIntro from "./OpeningIntro";
 import "./globals.css";
 
@@ -49,17 +50,11 @@ export const metadata: Metadata = {
     default: "ScoreFlow — hear it at the table, not on Google",
     template: "%s · ScoreFlow",
   },
-  // ⚠️ Kept in step with the hero (M40). It used to say guests rate "by tapping a
-  // chip on the table" — which sold NFC hardware as the price of entry, months after
-  // the printable QR kit (M30) made that untrue. This is the sentence Google shows in
-  // its results and WhatsApp shows on a shared link; it has to be the current pitch.
-  // ⚠️ Kept in step with the product — the third time this sentence has had to
-  // catch up (M23, M40, now). It gained "and which dish it was" because that is the
-  // strongest thing ScoreFlow does and it appeared nowhere in the marketing until
-  // now. This is the line Google prints in its results and WhatsApp renders on a
-  // shared link, so it has to name the best feature, not the oldest one.
-  description:
-    "Guests scan the card on the table and rate their meal out of ten. If someone's unhappy, you get an email in seconds — while they're still sitting there, and it tells you which dish it was. Every guest is invited to review you on Google, Tripadvisor, Yelp or Zomato; we never hide the link.",
+  // The sentence Google prints in its results. It is the SAME string as the
+  // promise under the hero headline (SITE_PROMISE in app/landing/tokens.ts) — it
+  // used to be a separate copy that had to be remembered and kept in step by hand,
+  // and three times it fell behind the page. Now there's one copy.
+  description: SITE_PROMISE,
   applicationName: "ScoreFlow",
   keywords: [
     "restaurant feedback",
@@ -76,14 +71,13 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: SITE_URL,
     title: "Hear it at the table. Not on Google.",
-    description:
-      "Guests rate their meal in ten seconds. If someone's unhappy, you know before they've left the building.",
+    // What WhatsApp / LinkedIn / Facebook show under a shared link — the same promise.
+    description: SITE_PROMISE,
   },
   twitter: {
     card: "summary_large_image",
     title: "Hear it at the table. Not on Google.",
-    description:
-      "Guests rate their meal in ten seconds. If someone's unhappy, you know before they've left the building.",
+    description: SITE_PROMISE,
   },
   robots: { index: true, follow: true },
 };
