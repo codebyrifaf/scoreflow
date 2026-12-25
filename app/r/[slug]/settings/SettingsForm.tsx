@@ -389,8 +389,8 @@ export default function SettingsForm(props: SettingsFormProps) {
             <span className="break-all font-mono text-[#0F172A]">
               /r/{props.slug}/feedback
             </span>
-            . It can&apos;t be changed, because it&apos;s written onto the NFC chips
-            on your tables — changing it would stop every chip working.
+            . This can&apos;t be changed once set, as it&apos;s programmed onto your
+            table&apos;s NFC chips. Changing it would stop existing chips from working.
           </p>
 
         </div>
@@ -401,16 +401,17 @@ export default function SettingsForm(props: SettingsFormProps) {
           tile on your feedback page; one you leave blank shows nothing at all — never
           a dead button (the M18 silent-failure rule). */}
       <section hidden={!show("reviews")} className={CARD}>
-        <h2 className="mb-1 text-lg font-semibold text-[#0F172A]">Review links</h2>
+        <h2 className="mb-1 text-lg font-semibold text-[#0F172A]">Review Links</h2>
         <p className={`mb-4 ${HINT}`}>
-          Add the ones you actually care about. Each link you set appears as a logo on
-          your feedback page after a guest submits; the rest simply don&apos;t show.
+          Add the review platforms you want to use. Each link appears as a logo on your
+          feedback page after guests submit their feedback. Platforms you leave blank
+          won&apos;t appear.
         </p>
 
         {!hasAnyLink && (
           <p className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
-            <b>You haven&apos;t set any review link yet</b>, so guests aren&apos;t
-            being invited to review you anywhere.
+            <b>No review links added yet.</b> Guests aren&apos;t currently being invited
+            to review you on any platform.
           </p>
         )}
 
@@ -418,11 +419,11 @@ export default function SettingsForm(props: SettingsFormProps) {
             belongs to that platform, but we can't tell whose restaurant it points at —
             so use "Test this link" and make sure it opens YOUR page. */}
         <p className="mb-5 rounded-xl bg-[#F8FAFC] px-3 py-2.5 text-sm text-[#64748B]">
-          Paste the link to <b className="text-[#0F172A]">your own page</b> on each
-          site. We check it really is a Google/Tripadvisor/Yelp/Zomato link — but we
-          can&apos;t tell whether it&apos;s <i>your</i> restaurant, so tap{" "}
-          <b className="text-[#0F172A]">Test this link</b> and make sure it opens your
-          page, not someone else&apos;s.
+          Paste your restaurant&apos;s review link for each platform. We&apos;ll check
+          it&apos;s a valid Google, Tripadvisor, Yelp or Zomato link, but not that it
+          belongs to your business. Tap{" "}
+          <b className="text-[#0F172A]">Test this link</b> to make sure it opens your
+          restaurant&apos;s page.
         </p>
 
         <div className="flex flex-col gap-6">
@@ -444,14 +445,17 @@ export default function SettingsForm(props: SettingsFormProps) {
           Ratings that matter
         </h2>
         <p className={`mb-4 ${HINT}`}>
-          Two different jobs, so two different numbers.
+          Two different jobs. Two different scores.
         </p>
 
         {/* Be upfront with the restaurant that we do NOT gate reviews. It's a
             selling point, and it's the honest thing to tell someone whose Google
             listing is on the line. */}
         <p className="mb-5 rounded-xl bg-[#F8FAFC] px-3 py-2.5 text-sm text-[#64748B]">
-          <b className="text-[#0F172A]">Every guest is invited to review you.</b>{" "}
+          <b className="text-[#0F172A]">
+            Every guest gets the same invitation to review you, regardless of their
+            rating.
+          </b>{" "}
           We never hide the review link from unhappy diners — showing it only to happy
           ones breaches Google&apos;s policy and UK review rules, and puts{" "}
           <i>your</i> listing at risk. Complaints still come straight to you, first.
@@ -510,7 +514,8 @@ export default function SettingsForm(props: SettingsFormProps) {
           Your notifications
         </h2>
         <p className={`mb-4 ${HINT}`}>
-          These are just for you — other people on this restaurant set their own.
+          These settings are personal to you. Other branches manage their own
+          notifications.
         </p>
 
         {!props.emailConfigured && (
@@ -531,20 +536,20 @@ export default function SettingsForm(props: SettingsFormProps) {
           <Toggle
             name="alertsEnabled"
             defaultChecked={props.alertsEnabled}
-            title="Email me when a diner is unhappy"
+            title="Instant unhappy-guest alerts"
             description={
               props.isBrandOwner
-                ? "Every complaint, from every branch, as it happens. Off by default — with several branches this can be a lot of email."
+                ? "Get an email whenever a guest leaves a poor score, across all your branches. Off by default to avoid flooding your inbox."
                 : "As it happens, so you can put it right before they leave."
             }
           />
           <Toggle
             name="digestEnabled"
             defaultChecked={props.digestEnabled}
-            title="Send me a daily summary"
+            title="Daily summary"
             description={
               props.isBrandOwner
-                ? "One email a day covering all your branches — what came in, and what's still open."
+                ? "Get one daily email covering all your branches, with new feedback and any issues still unresolved."
                 : "One email a day instead of an alert each time."
             }
           />

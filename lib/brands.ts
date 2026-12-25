@@ -32,6 +32,36 @@ export async function updateBrandLogo(
 }
 
 /**
+ * Just a brand's logo (or null) — for the dashboard header, which shows it beside
+ * the restaurant's name. Its own small query, so the logo's data isn't dragged into
+ * every ordinary restaurant lookup.
+ */
+export async function getBrandLogo(brandId: number): Promise<string | null> {
+  const row = await prisma.brand.findUnique({
+    where: { id: brandId },
+    select: { logoDataUrl: true },
+  });
+  return row?.logoDataUrl ?? null;
+}
+
+/** The account's chosen QR-card font id, or null for the standard font. */
+export async function getBrandFont(brandId: number): Promise<string | null> {
+  const row = await prisma.brand.findUnique({
+    where: { id: brandId },
+    select: { brandFont: true },
+  });
+  return row?.brandFont ?? null;
+}
+
+/**
+ * Set (or clear, with null) the account's QR-card font. The caller checks the id
+ * against the fixed list first (app/r/[slug]/tables/print/card-fonts.ts).
+ */
+export async function updateBrandFont(brandId: number, brandFont: string | null) {
+  return prisma.brand.update({ where: { id: brandId }, data: { brandFont } });
+}
+
+/**
  * Where a brand OWNER's home is (Milestone 20 — single-venue routing).
  *
  * The account model reuses `Brand` for everyone, but a customer with ONE location

@@ -82,7 +82,7 @@ export default async function TablesPage({
               {restaurant.name} — Tables &amp; links
             </h1>
             <p className="text-sm text-[#64748B]">
-              Add a table, then put its QR code or NFC link on that table.
+              Add a table, then print its QR code or load its unique link onto an NFC chip.
             </p>
           </div>
           <div className="flex flex-none items-center gap-2">
@@ -103,14 +103,22 @@ export default async function TablesPage({
         </header>
 
         {/* How-to hint — QR first (no hardware), NFC as the premium option. */}
-        <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-          <b>Two ways to go live, your choice.</b> The quickest:{" "}
-          <Link href={`/r/${slug}/tables/print`} className="font-semibold underline">
-            print the QR kit
-          </Link>{" "}
-          and put a card on each table — no hardware. Or, for a tap-to-rate NFC chip,
-          copy a table&apos;s link onto it with a free app like &ldquo;NFC Tools&rdquo;.
-          Either way, opening it shows the feedback form for that exact table.
+        <div className="mb-6 space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+          <p>
+            <b>Two ways to go live. Your choice.</b>
+          </p>
+          <p>
+            <Link href={`/r/${slug}/tables/print`} className="font-semibold underline">
+              Print your QR kit
+            </Link>{" "}
+            and place a card on each table — no hardware needed. Or load each
+            table&apos;s unique link onto a reusable NFC chip using a free app like NFC
+            Tools.
+          </p>
+          <p>
+            Either way, guests open the feedback form for that exact table with a quick
+            scan or tap.
+          </p>
         </div>
 
         <TablesManager slug={slug} tables={tablesWithQr} />

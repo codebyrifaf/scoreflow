@@ -68,6 +68,15 @@ import { appUrl } from "@/lib/app-url";
 import { qrMatrix } from "@/lib/qr";
 
 /**
+ * TEMPORARILY HIDDEN, at the owner's request: the "We never hide your review link"
+ * comparison section (a gating tool vs ScoreFlow). Nothing is deleted — the section
+ * lives on unchanged in landing/GatingCompare.tsx. To bring it back, set this to
+ * `true`; it reappears in its old place, between "Send Reviews Where They Matter"
+ * and the pricing.
+ */
+const SHOW_GATING_COMPARE = false;
+
+/**
  * ⚠️ PLACEHOLDER PRICING. These are illustrative numbers for a UK market, not a
  * decision. Change them here; nothing in the app reads them (billing is recorded by
  * the operator, see /operator).
@@ -165,7 +174,13 @@ function PriceCard({
   );
 }
 
-/** One FAQ entry — a native <details>, so it works with no JavaScript. */
+/**
+ * One FAQ entry — a native <details>, so it works with no JavaScript.
+ *
+ * The answer is a <div>, not a <p>, so an answer can be several paragraphs: pass
+ * plain text for one, or a few <p> elements for more (they're spaced apart).
+ * A <p> can't contain another <p> — that's invalid HTML, and React would complain.
+ */
 function Faq({ q, children }: { q: string; children: React.ReactNode }) {
   return (
     <details className="group border-b border-[#CBD5E1] py-6">
@@ -175,9 +190,9 @@ function Faq({ q, children }: { q: string; children: React.ReactNode }) {
           +
         </span>
       </summary>
-      <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#64748B]">
+      <div className="mt-4 max-w-2xl space-y-3 text-[15px] leading-relaxed text-[#64748B]">
         {children}
-      </p>
+      </div>
     </details>
   );
 }
@@ -321,8 +336,9 @@ export default function Home() {
           Most tools in this category quietly gate reviews. Saying plainly that we
           don't is the strongest, most defensible thing we can claim — and it's the
           objection a savvy owner will raise anyway. Shown, now, rather than argued:
-          the same 3/10 guest, on a gating tool and on us. */}
-      <GatingCompare />
+          the same 3/10 guest, on a gating tool and on us.
+          ⚠️ Temporarily hidden — see SHOW_GATING_COMPARE at the top of this file. */}
+      {SHOW_GATING_COMPARE && <GatingCompare />}
 
       {/* ── Pricing ───────────────────────────────────────────────────────── */}
       <section id="pricing" className={`relative overflow-hidden ${SECTION}`}>
@@ -337,8 +353,8 @@ export default function Home() {
                 One price. Everything included.
               </h2>
               <p className="mx-auto mt-5 max-w-lg text-[17px] leading-relaxed text-[#64748B]">
-                No setup fee, no per-response charge, no upsell for the features that
-                matter. Cancel whenever you like.
+                No setup fees, no per-response charges or hidden extras. Every feature
+                included, with the freedom to cancel anytime.
               </p>
             </div>
           </Reveal>
@@ -351,15 +367,14 @@ export default function Home() {
                 price={`£${PRICE_SINGLE}`}
                 unit="/ month"
                 points={[
-                  "Unlimited guest responses",
+                  "Unlimited guest feedback",
                   "Instant unhappy-guest alerts",
-                  "Needs-attention worklist",
-                  // ⚠️ Was "NFC links for every table" — stale since M30, and it
-                  // implied hardware was required. QR leads; NFC is the option.
-                  "Printable QR kit — or NFC",
-                  "Square till: connect in one click",
-                  "Google, Tripadvisor, Yelp & Zomato",
-                  "See how many guests clicked through",
+                  "Issue tracking and resolution",
+                  // QR leads; NFC is the option — never imply hardware is required.
+                  "Printable QR cards or NFC support",
+                  "One-click Square integration",
+                  "Google, Tripadvisor, Yelp and Zomato",
+                  "Review click-through tracking",
                 ]}
               />
             </Reveal>
@@ -372,11 +387,11 @@ export default function Home() {
                 price={`£${PRICE_PER_EXTRA_SITE}`}
                 unit="/ month, per venue"
                 points={[
-                  "Everything in the single plan",
-                  "All venues compared side by side",
-                  "A manager login per venue",
-                  "One daily summary across the group",
-                  "Managers only see their own venue",
+                  "Everything included in one plan",
+                  "Side-by-side venue comparisons",
+                  "Individual manager logins",
+                  "One daily group-wide summary",
+                  "Venue-specific access for managers",
                 ]}
               />
             </Reveal>
@@ -402,46 +417,39 @@ export default function Home() {
           <div className="mt-10 max-w-3xl">
             <Reveal>
               <Faq q="Does the guest need an app?">
-                No. They point their camera at the card and the form opens in their
-                phone&apos;s browser. Nothing to download, nothing to sign up for. It
-                takes about ten seconds.
+                No. Guests scan the QR card or tap the NFC on the table and the form
+                opens in their phone&apos;s browser. No downloads, no sign-ups. It
+                takes around ten seconds.
               </Faq>
             </Reveal>
             <Reveal delay={60}>
-              <Faq q="Which review sites can you send guests to?">
-                Google, Tripadvisor, Yelp and Zomato. Add the links you actually use
-                in settings — leave one blank and it simply doesn&apos;t appear.
-                Guests pick the one they already have an account with, which is a
-                large part of why they follow through.
+              <Faq q="Which review sites can guests choose?">
+                Google, Tripadvisor, Yelp and Zomato. Add the links you use in settings
+                and leave out any you don&apos;t. Guests choose their preferred
+                platform, making it easier for them to follow through.
               </Faq>
             </Reveal>
             <Reveal delay={110}>
               <Faq q="Can it tell me which dish people are unhappy about?">
-                Yes — that&apos;s the part owners find most useful. On Square, connect
-                your till in one click and import your menu the same way; your guest
-                types the four-character code from the bottom of their receipt, and the
-                score is tied to the food it was actually about. Your dashboard then
-                says &ldquo;the burger is the problem&rdquo; rather than just
-                &ldquo;someone was unhappy&rdquo;. Other tills can send us each order
-                too. Nothing is asked of your guests beyond that code — and if they
-                haven&apos;t got their receipt, they can leave it blank and still be
-                offered your menu.
-              </Faq>
-            </Reveal>
-            <Reveal delay={120}>
-              <Faq q="Will this get my Google listing in trouble?">
-                No — that&apos;s the point. We invite every guest to review you, and
-                we never hide the link from someone who scored you badly. Tools that
-                do that are review gating, which breaches Google&apos;s policy and UK
-                rules on misleading reviews.
+                <p>
+                  Yes — and that&apos;s where it gets really useful. Connect Square in
+                  one click and import your menu. Guests enter the order number on
+                  their receipt, linking their score to what they ordered.
+                </p>
+                <p>
+                  Your dashboard shows which dishes are causing problems, not just that
+                  someone was unhappy. Other tills can send orders directly too. No
+                  extra questions for guests. No receipt? They can leave the code blank
+                  and still access your menu.
+                </p>
               </Faq>
             </Reveal>
             <Reveal delay={180}>
               <Faq q="Can ScoreFlow read my guests' feedback?">
                 No. Your feedback is visible to you and the managers you invite —
-                nobody else. The staff side of ScoreFlow can see whether your account
-                is active and how many responses you&apos;ve had, and that&apos;s
-                all. We built it that way on purpose.
+                nobody else. ScoreFlow can see whether your account is active and how
+                many responses you&apos;ve had, and that&apos;s all. Complete data
+                privacy.
               </Faq>
             </Reveal>
             <Reveal delay={240}>
@@ -469,7 +477,7 @@ export default function Home() {
         <div className={`${CONTAINER} text-center`}>
           <Reveal>
             <h2 className="mx-auto max-w-2xl text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0F172A] sm:text-[52px] sm:leading-[1.05]">
-              Put it on the table.
+              Leave It At The Table.
             </h2>
             <p className="mx-auto mt-5 max-w-md text-[17px] leading-relaxed text-[#64748B]">
               {TRIAL_DAYS} days free. The next unhappy guest tells you instead of
@@ -493,7 +501,9 @@ export default function Home() {
           <span className="text-[13px] text-[#94A3B8]">
             © {new Date().getFullYear()} ScoreFlow
           </span>
-          <div className="flex items-center gap-5">
+          {/* flex-wrap lets the four links drop onto two lines on the very
+              narrowest phones instead of running off the edge. */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link
               href="#pricing"
               className="link-underline text-[13px] font-medium text-[#64748B] transition-colors hover:text-[#0F172A]"
@@ -505,6 +515,20 @@ export default function Home() {
               className="link-underline text-[13px] font-medium text-[#64748B] transition-colors hover:text-[#0F172A]"
             >
               Sign in
+            </Link>
+            {/* The legal pages — their wording is edited by the operator at
+                /operator/legal, so no code change is needed to update them. */}
+            <Link
+              href="/terms"
+              className="link-underline text-[13px] font-medium text-[#64748B] transition-colors hover:text-[#0F172A]"
+            >
+              Terms
+            </Link>
+            <Link
+              href="/privacy"
+              className="link-underline text-[13px] font-medium text-[#64748B] transition-colors hover:text-[#0F172A]"
+            >
+              Privacy
             </Link>
           </div>
         </div>

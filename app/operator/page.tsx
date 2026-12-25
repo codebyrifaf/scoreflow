@@ -103,12 +103,15 @@ export default async function OperatorPage() {
               Sales &amp; growth
             </h1>
           </div>
-          <div className="flex flex-none items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="hidden text-sm text-[#94A3B8] sm:inline">
               {access.operatorEmail}
             </span>
             <Link href="/operator/customers" className={PILL}>
               Customers
+            </Link>
+            <Link href="/operator/legal" className={PILL}>
+              Legal pages
             </Link>
             {/* Sign out — red, set apart from the neutral pills (matches the owner
                 dashboard, M31). */}

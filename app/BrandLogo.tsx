@@ -9,12 +9,33 @@
  *     the word continues the mark's colour. (A logo is exempt from text-contrast
  *     rules; ordinary teal TEXT elsewhere uses the darker aqua-700.)
  *
- * Used in the landing page's top bar and footer. On the navy opening screen and the
- * app icons the original white-S logo is used instead.
+ * Used in the top bar and footer of the landing page, and the top bar of the
+ * sign-in and sign-up pages. On the navy opening screen and the app icons the
+ * original white-S logo is used instead.
  */
 
 import Image from "next/image";
 import mark from "@/public/scoreflow-mark.png";
+
+/**
+ * Just the name, in the logo's two colours — "Score" navy, "Flow" teal-to-mint —
+ * for putting the brand inside a sentence, e.g. the "Sign in to ScoreFlow"
+ * heading. It takes its size and weight from the text around it. The logo below
+ * uses it too, so the two can never drift apart.
+ *
+ * (No space between the two halves on purpose: it reads — and is read aloud — as
+ * one word, and a line can never break in the middle of it.)
+ */
+export function BrandName() {
+  return (
+    <>
+      <span className="text-brand">Score</span>
+      <span className="bg-linear-to-r from-logo-teal to-logo-mint bg-clip-text text-transparent">
+        Flow
+      </span>
+    </>
+  );
+}
 
 export default function BrandLogo({
   size = "md",
@@ -46,10 +67,7 @@ export default function BrandLogo({
           markOnlyOnTinyScreens ? "hidden min-[360px]:inline" : ""
         }`}
       >
-        <span className="text-brand">Score</span>
-        <span className="bg-linear-to-r from-logo-teal to-logo-mint bg-clip-text text-transparent">
-          Flow
-        </span>
+        <BrandName />
       </span>
     </span>
   );

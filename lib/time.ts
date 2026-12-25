@@ -162,6 +162,18 @@ export function formatDateInAppTz(iso: string, tz: string = APP_TIMEZONE): strin
   }).format(d);
 }
 
+/** A full date in the app timezone, no time — e.g. "25 December 2026" (legal pages). */
+export function formatLongDateInAppTz(iso: string, tz: string = APP_TIMEZONE): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: tz,
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(d);
+}
+
 /** A short weekday label for a day, in the app timezone (e.g. "M", "T"). */
 export function weekdayNarrow(date: Date, tz: string = APP_TIMEZONE): string {
   return new Intl.DateTimeFormat("en-GB", {

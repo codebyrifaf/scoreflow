@@ -4,9 +4,8 @@
  * Brand logo uploader (Milestone 26) — CLIENT component.
  *
  * The account owner picks an image file; the BROWSER shrinks it to a small icon
- * (~256px, WebP) on a <canvas> and hands the server a compact data: URL. Doing the
- * resize here means we never upload a multi-megabyte photo, and there's no external
- * file store to run — the tiny data URL lives on the Brand row.
+ * (see logo-image.ts, shared with the dashboard's logo tile) and hands the server a
+ * compact data: URL.
  *
  * ⚠️ Nothing here is trusted. `saveLogo` re-checks the size and MIME type on the
  * server (a hostile client could skip this component entirely), and only the
@@ -15,52 +14,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { saveLogo } from "./actions";
-
-/** Longest edge of the stored logo, in pixels. Small = tiny data URL. */
-const MAX_EDGE = 256;
-/** Reject absurd source files before we even try to decode them (10 MB). */
-const MAX_SOURCE_BYTES = 10 * 1024 * 1024;
-/** Must mirror the server's list (see actions.ts). */
-const ACCEPTED = ["image/png", "image/jpeg", "image/webp"];
-
-/**
- * Draw the chosen file onto a canvas at no more than MAX_EDGE on its longest side
- * (keeping the aspect ratio), then export a compact data URL. WebP is smallest and
- * keeps transparency; if the browser can't produce WebP we fall back to PNG.
- */
-function resizeToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const objectUrl = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      URL.revokeObjectURL(objectUrl);
-      const scale = Math.min(1, MAX_EDGE / Math.max(img.width, img.height));
-      const w = Math.max(1, Math.round(img.width * scale));
-      const h = Math.max(1, Math.round(img.height * scale));
-
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) {
-        reject(new Error("Your browser could not process that image."));
-        return;
-      }
-      ctx.drawImage(img, 0, 0, w, h);
-
-      let url = canvas.toDataURL("image/webp", 0.85);
-      if (!url.startsWith("data:image/webp")) {
-        url = canvas.toDataURL("image/png"); // older browsers
-      }
-      resolve(url);
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(objectUrl);
-      reject(new Error("That file isn't an image we can read."));
-    };
-    img.src = objectUrl;
-  });
-}
+import { ACCEPTED_LOGO_TYPES, logoFileProblem, resizeToDataUrl } from "./logo-image";
 
 /** The rounded frame that previews the logo (or a placeholder initial). */
 function Preview({ src, fallback }: { src: string | null; fallback: string }) {
@@ -121,12 +75,9 @@ export default function LogoUploader({
     setError(null);
     setSaved(false);
 
-    if (!ACCEPTED.includes(file.type)) {
-      setError("Please choose a PNG, JPG or WebP image.");
-      return;
-    }
-    if (file.size > MAX_SOURCE_BYTES) {
-      setError("That image is too large — please pick one under 10 MB.");
+    const problem = logoFileProblem(file);
+    if (problem) {
+      setError(problem);
       return;
     }
 
@@ -140,10 +91,10 @@ export default function LogoUploader({
 
   return (
     <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-      <h2 className="text-lg font-semibold text-[#0F172A]">Logo</h2>
+      <h2 className="text-lg font-semibold text-[#0F172A]">Your logo</h2>
       <p className="mt-1 text-sm text-[#64748B]">
-        Shown to diners at the top of your feedback page, so it looks like your own.
-        A square image works best.
+        Displayed at the top of your feedback page, giving it your restaurant&apos;s
+        look and feel. A square image works best.
       </p>
 
       <div className="mt-4 flex items-center gap-5">
@@ -177,7 +128,7 @@ export default function LogoUploader({
         <input
           ref={fileRef}
           type="file"
-          accept={ACCEPTED.join(",")}
+          accept={ACCEPTED_LOGO_TYPES.join(",")}
           onChange={onPick}
           className="hidden"
         />

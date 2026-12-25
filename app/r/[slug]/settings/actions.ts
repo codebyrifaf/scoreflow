@@ -25,7 +25,8 @@ import { auth } from "@/auth";
 import { requireDashboardAccess } from "@/lib/auth-guard";
 import { getRestaurantBySlug, updateRestaurantSettings } from "@/lib/restaurants";
 import { updateNotificationPrefs } from "@/lib/owners";
-import { updateBrandLogo } from "@/lib/brands";
+import { updateBrandFont, updateBrandLogo } from "@/lib/brands";
+import { isCardFontId } from "../tables/print/card-fonts";
 import { emailIsConfigured, emailSystemWorks } from "@/lib/email";
 import { isValidReviewUrl, reviewUrlError } from "@/lib/review-url";
 import { REVIEW_PLATFORMS } from "@/lib/review-platforms";
@@ -265,8 +266,48 @@ export async function saveLogo(
     return { error: "Could not save the logo. Please try again." };
   }
 
-  // The logo shows on the diner-facing feedback page and in Settings.
+  // The logo shows on the diner-facing feedback page, in Settings, beside the name
+  // on the dashboard, and on the printed QR cards.
   revalidatePath(`/r/${slug}/feedback`);
   revalidatePath(`/r/${slug}/settings`);
+  revalidatePath(`/r/${slug}/dashboard`);
+  revalidatePath(`/r/${slug}/tables/print`);
+  return { ok: true };
+}
+
+/**
+ * Set the account's QR-card FONT — one of the fixed ids in
+ * ../tables/print/card-fonts.ts, or null for the standard font.
+ *
+ * SECURITY — the same three checks as `saveLogo`, for the same reason (it's a
+ * brand-wide look, shown at every location):
+ *   • `requireDashboardAccess(slug)` — you may touch this restaurant at all;
+ *   • `isAccountOwner` — a branch manager can't change the whole brand's look;
+ *   • the value must be in the fixed list, so nothing else is ever stored.
+ */
+export async function saveCardFont(slug: string, fontId: string | null): Promise<LogoState> {
+  const access = await requireDashboardAccess(slug);
+  if (!access.authorized) {
+    return { error: "You are not authorized to do this." };
+  }
+  if (!access.isAccountOwner) {
+    return { error: "Only the account owner can change the card font." };
+  }
+  if (fontId !== null && !isCardFontId(fontId)) {
+    return { error: "Unknown font." };
+  }
+
+  const restaurant = await getRestaurantBySlug(slug);
+  if (!restaurant?.brandId) {
+    return { error: "This restaurant has no brand to attach a font to." };
+  }
+
+  try {
+    await updateBrandFont(restaurant.brandId, fontId);
+  } catch {
+    return { error: "Could not save the font. Please try again." };
+  }
+
+  revalidatePath(`/r/${slug}/tables/print`);
   return { ok: true };
 }

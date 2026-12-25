@@ -608,6 +608,21 @@ export default function FeedbackForm({
             {status === "submitting" ? "Submitting…" : "Submit feedback"}
           </button>
         </form>
+
+        {/* Privacy link for the guest. A plain <a> in a NEW TAB on purpose: the
+            diner may be half-way through the form, and reading the policy must
+            never wipe their rating or comment. The policy wording itself is edited
+            by the operator at /operator/legal — no code change needed. */}
+        <p className="mt-6 text-center text-xs text-[#94A3B8]">
+          <a
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 transition-colors hover:text-[#64748B] hover:underline"
+          >
+            Privacy policy
+          </a>
+        </p>
       </div>
     </main>
   );

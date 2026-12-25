@@ -12,6 +12,7 @@
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import BrandLogo, { BrandName } from "@/app/BrandLogo";
 import { signedInHomeHref } from "@/lib/auth-guard";
 import LoginForm from "./LoginForm";
 
@@ -42,25 +43,23 @@ export default async function LoginPage({
   return (
     // Same premium white aesthetic as the customer feedback page.
     <main className="font-system relative flex min-h-dvh w-full flex-col items-center justify-center bg-white px-5 py-10 text-[#0F172A]">
-      {/* Way back to the landing page. The wordmark IS the logo (M15) — no icon,
-          no emoji; the chevron just makes it read as "back". */}
+      {/* Way back to the landing page: the same logo, in the same spot, as the
+          landing page's top bar — the SF mark beside the two-tone name. Tapping a
+          logo to go home is the convention everywhere, so no "‹" is needed. */}
       <header className="absolute inset-x-0 top-0">
         <nav className="mx-auto flex h-14 w-full max-w-5xl items-center px-6">
-          <Link
-            href="/"
-            className="text-[17px] font-semibold tracking-[-0.02em] text-[#64748B] transition-colors hover:text-[#0F172A]"
-          >
-            <span aria-hidden="true">‹</span> ScoreFlow
+          <Link href="/" className="flex-none" aria-label="ScoreFlow home">
+            <BrandLogo />
           </Link>
         </nav>
       </header>
 
       <div className="animate-card-in w-full max-w-[430px]">
         <header className="mb-8 text-center">
-          {/* Generic heading — both restaurant owners and the operator sign in here.
-              No logo, kept intentionally minimal. */}
+          {/* Generic heading — everyone signs in here. The name is in the logo's
+              colours ("Score" navy, "Flow" teal-to-mint), like the landing page. */}
           <h1 className="text-3xl font-bold tracking-tight text-[#0F172A]">
-            Sign in to ScoreFlow
+            Sign in to <BrandName />
           </h1>
         </header>
 

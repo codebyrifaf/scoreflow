@@ -97,6 +97,31 @@ export default function SignupForm() {
         {pending ? "Sending code…" : "Create account"}
       </button>
 
+      {/* The legal pages open in a NEW TAB, so reading them doesn't throw away
+          what's already been typed into this form. A privacy policy is something
+          people are told about rather than "agree to", hence the wording. */}
+      <p className="text-center text-[13px] leading-relaxed text-[#64748B]">
+        By creating an account, you agree to our{" "}
+        <Link
+          href="/terms"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-aqua-700 hover:underline"
+        >
+          Terms &amp; Conditions
+        </Link>{" "}
+        and confirm you&apos;ve read our{" "}
+        <Link
+          href="/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-aqua-700 hover:underline"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
+
       <p className="text-center text-sm text-[#64748B]">
         Already have an account?{" "}
         <Link href="/login" className="font-medium text-aqua-700 hover:underline">

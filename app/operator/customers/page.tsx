@@ -148,12 +148,15 @@ export default async function OperatorCustomersPage({
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight">Customers</h1>
           </div>
-          <div className="flex flex-none items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="hidden text-sm text-[#94A3B8] sm:inline">
               {access.operatorEmail}
             </span>
             <Link href="/operator" className={PILL}>
               ← Dashboard
+            </Link>
+            <Link href="/operator/legal" className={PILL}>
+              Legal pages
             </Link>
             <form action={logout}>
               <button

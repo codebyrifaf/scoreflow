@@ -45,11 +45,15 @@ export const INTRO_POSTER_SRC = "/opening-poster.jpg";
 /**
  * Pages that never show the intro (regular-expression sources, tested against the
  * address path). Guests: the feedback page and the review hand-off. Print: the QR sheet.
+ * Legal: Terms and Privacy — they open in a new tab from the guest feedback page and the
+ * sign-up form, and someone checking the small print shouldn't sit through a 5s intro.
  */
 export const NO_INTRO_PATHS = [
   "^/r/[^/]+/feedback(/|$)",
   "^/r/[^/]+/go-review(/|$)",
   "^/r/[^/]+/tables/print(/|$)",
+  "^/terms(/|$)",
+  "^/privacy(/|$)",
 ];
 
 /** Remember "this person is active right now". Never throws (private browsing can). */

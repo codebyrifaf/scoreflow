@@ -150,7 +150,7 @@ export default async function SettingsPage({
             Settings
           </h1>
           <p className="break-words text-sm text-[#64748B]">
-            {restaurant.name} — change these yourself, any time.
+            {restaurant.name} — Edit or update these yourself, whenever you like.
           </p>
         </header>
 

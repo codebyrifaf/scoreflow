@@ -208,9 +208,9 @@ export default function MenuManager({ slug, dishes, aiConfigured, square }: Prop
     <section className={CARD}>
       <h2 className="text-lg font-semibold text-[#0F172A]">Your menu</h2>
       <p className="mt-1 text-sm text-[#64748B]">
-        Once we know your dishes, guests get suggestions about the food they
-        actually ate — <b className="text-[#0F172A]">&ldquo;Burger was dry&rdquo;</b>{" "}
-        instead of &ldquo;Food was cold&rdquo;. Shared across all your locations.
+        Add your dishes so guests can give specific feedback about what they ate —{" "}
+        <b className="text-[#0F172A]">&ldquo;Burger was cold&rdquo;</b> instead of
+        &ldquo;Food was cold&rdquo;. Your menu is shared across all locations.
       </p>
 
       {/* How the dishes get in — each way shown ONLY when it can work (the M18
@@ -603,10 +603,9 @@ export function PosConnection({
     <section className={CARD}>
       <h2 className="text-lg font-semibold text-[#0F172A]">Connect your till</h2>
       <p className="mt-1 text-sm text-[#64748B]">
-        Optional, and worth it. When your till tells us what was in each order,
-        guests get suggestions about{" "}
-        <b className="text-[#0F172A]">the exact dish they ordered</b> — and your
-        dashboard can tell you which dish is losing you customers.
+        Optional, but highly recommended. Connecting your till links guest feedback
+        to <b className="text-[#0F172A]">the dishes they ordered</b>. Guests get
+        relevant suggestions, and your dashboard shows which dishes need attention.
       </p>
 
       {/* Square first: one click, no keys, and the most common till for small UK

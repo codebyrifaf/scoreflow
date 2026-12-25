@@ -40,7 +40,9 @@ import {
 } from "@/lib/dashboard-range";
 import { requireDashboardAccess } from "@/lib/auth-guard";
 import { logout } from "@/app/login/actions";
+import { getBrandLogo } from "@/lib/brands";
 import ChangePassword from "./ChangePassword";
+import HeaderLogo from "./HeaderLogo";
 import NeedsAttention from "./NeedsAttention";
 import MenuInsights from "./MenuInsights";
 import FeedbackItem from "../FeedbackItem";
@@ -154,9 +156,11 @@ export default async function DashboardPage({
   // Per-dish report cards. Both are cheap and only meaningful for an account with
   // a menu, so they're loaded together and the section renders itself away when
   // there's nothing to say.
-  const [dishInsights, menu] = await Promise.all([
+  // The account's logo rides along here too (shown beside the name in the header).
+  const [dishInsights, menu, logo] = await Promise.all([
     getDishInsights(restaurant.id, since),
     restaurant.brandId ? getMenu(restaurant.brandId) : Promise.resolve([]),
+    restaurant.brandId ? getBrandLogo(restaurant.brandId) : Promise.resolve(null),
   ]);
 
   // Has this restaurant set a review link on ANY platform? Drives both the
@@ -196,12 +200,19 @@ export default async function DashboardPage({
             Row 2: the navigation actions (where you go), including the new All orders. */}
         <header className="mb-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+            {/* The logo beside the name. The account owner can add or swap it right
+                here; a branch manager just sees it (see HeaderLogo). Only an account
+                restaurant has a brand to hang a logo on. */}
+            <HeaderLogo
+              slug={slug}
+              logo={logo}
+              canChange={access.isAccountOwner && !!restaurant.brandId}
+            >
+              <h1 className="wrap-break-word text-2xl font-bold tracking-tight text-[#0F172A]">
                 {restaurant.name}
               </h1>
               <p className="text-sm text-[#64748B]">Feedback dashboard</p>
-            </div>
+            </HeaderLogo>
             <div className="flex flex-none items-center gap-3">
               <span className="hidden text-sm text-[#94A3B8] sm:inline">
                 {access.ownerEmail}

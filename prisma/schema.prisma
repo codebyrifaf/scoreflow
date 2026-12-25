@@ -321,6 +321,11 @@ model Brand {
   // on-a-disc placeholder. Hard-capped + MIME-validated at the save action, since
   // it's client-supplied. The CSP already permits `img-src data:`.
   logoDataUrl      String? // e.g. "data:image/webp;base64,..."
+  // The account's chosen FONT for its printed QR cards — one of the fixed ids in
+  // app/r/[slug]/tables/print/card-fonts.ts (e.g. "playfair"). NULL = the standard
+  // ScoreFlow font. Account-wide, like the logo, so every location's cards match.
+  // Checked against that list on save, so nothing else can be stored.
+  brandFont        String?
 
   // The account's MENU (this milestone). Account-wide for the same reason the logo
   // is: a group enters it once and every location uses it.
@@ -582,4 +587,53 @@ model Feedback {
   // auto-index a foreign key, so before M17 this was a sequential scan over EVERY
   // tenant's rows — it got slower for each customer as OTHER customers grew.
   @@index([restaurantId, createdAt])
+}
+
+/// LEGAL PAGES — the Terms & Conditions and the Privacy Policy, served at /terms and
+/// /privacy. Edited by the OPERATOR from the console (/operator/legal), never in code:
+/// legal wording changes far more often than features do, and each change used to
+/// mean a code edit and a deploy.
+///
+/// One row per page. Until the operator first saves a page there is NO row, and the
+/// public page shows the built-in first draft (lib/legal-defaults.ts) instead.
+model LegalDocument {
+  slug        String   @id // "terms" | "privacy"
+  // The page's text in Markdown: headings (## for numbered sections), paragraphs,
+  // lists, bold, links and tables. Rendered safely — raw HTML is never executed.
+  body        String
+  // The "Last updated" date shown under the title. Moved forward only when the
+  // operator says the save is a real change — fixing a typo shouldn't tell every
+  // customer the terms changed.
+  effectiveAt DateTime
+  updatedAt   DateTime @updatedAt
+  updatedBy   String // operator email of the last save
+}
+
+/// Every saved version of a legal page: the history, so earlier wording can be seen
+/// and restored, and "what did our terms say back then?" always has an answer.
+/// A plain `slug`, not a relation — this schema avoids FKs that block or cascade
+/// deletes (see Feedback.dishNames).
+model LegalDocumentVersion {
+  id          Int      @id @default(autoincrement())
+  slug        String
+  body        String
+  effectiveAt DateTime
+  savedBy     String // operator email
+  createdAt   DateTime @default(now())
+
+  @@index([slug, createdAt])
+}
+
+/// The business details shown on both legal pages. A single row (id = 1). Every
+/// field may be blank — a blank one simply isn't shown — so the pages work before
+/// the company details are known.
+model LegalCompanyInfo {
+  id                Int      @id @default(1)
+  companyName       String   @default("")
+  companyNumber     String   @default("")
+  registeredAddress String   @default("")
+  contactEmail      String   @default("")
+  icoNumber         String   @default("")
+  updatedAt         DateTime @updatedAt
+  updatedBy         String   @default("")
 }

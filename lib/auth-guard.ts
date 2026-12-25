@@ -384,3 +384,21 @@ export async function requireOperator(): Promise<OperatorAccess> {
 
   return { authorized: true, operatorEmail: account.operator.email };
 }
+
+/**
+ * The same check as `requireOperator()`, but it NEVER redirects: a signed-out
+ * visitor gets `null` instead. For server actions whose form holds work a redirect
+ * would throw away — the legal-page editor, where a sign-in that expired mid-edit
+ * would otherwise jump to the login page and lose the text. The caller shows a
+ * message instead, and the text stays in the editor.
+ */
+export async function operatorAccessWithoutRedirect(): Promise<OperatorAccess | null> {
+  const account = await currentAccount();
+  if (!account) return null;
+
+  if (account.kind !== "operator") {
+    return { authorized: false, homeHref: await homeHrefForAccount(account) };
+  }
+
+  return { authorized: true, operatorEmail: account.operator.email };
+}

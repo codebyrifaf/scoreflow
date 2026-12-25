@@ -97,9 +97,10 @@ export default function SquareConnect({
       ) : !square.connected ? (
         <>
           <p className="mt-2 text-sm text-[#64748B]">
-            Use Square? Connect it in one click — you&apos;ll sign in on Square&apos;s own
-            page and approve. ScoreFlow can <b className="text-[#0F172A]">read</b> your
-            orders and menu; it can never change them or touch payments.
+            Using Square? Connect in one click. You&apos;ll sign in securely through
+            Square and approve access. ScoreFlow can{" "}
+            <b className="text-[#0F172A]">read</b> your orders and menu, but can never
+            change them or access payments.
           </p>
           {/* A plain link, not a button: this is a trip to Square and back. */}
           <a href={`/api/square/oauth/start?slug=${encodeURIComponent(slug)}`} className={`${BTN} mt-3`}>
