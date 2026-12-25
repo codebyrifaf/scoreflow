@@ -1,5 +1,5 @@
 /**
- * "Send them where it counts." — the four-platform row (Milestone 40).
+ * "Send Reviews Where They Matter" — the four-platform row (Milestone 40).
  *
  * WHY THIS SECTION EXISTS. M29 added Tripadvisor, Yelp and Zomato alongside Google:
  * a guest who's just rated their meal sees a row of logo tiles and picks the platform
@@ -30,12 +30,11 @@ export default function PlatformRow() {
             Where the reviews land
           </p>
           <h2 className="mx-auto mt-4 max-w-2xl text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-[44px]">
-            Send them where it counts.
+            Send Reviews Where They Matter
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-[#64748B]">
-            A tourist leaves a Tripadvisor review. A local leaves a Google one. You
-            choose which platforms your guests are offered — and every guest sees the
-            same ones.
+            A tourist leaves a Tripadvisor review. A local leaves a Google one. Choose
+            which platforms are offered and every guest sees the same ones.
           </p>
         </Reveal>
 
@@ -80,8 +79,7 @@ export default function PlatformRow() {
 
         <Reveal delay={200}>
           <p className="mx-auto mt-10 max-w-md text-[14px] leading-relaxed text-[#94A3B8]">
-            Add the links you use in settings. Leave one blank and it simply
-            doesn&apos;t appear.
+            Add review links you use in the settings.
           </p>
         </Reveal>
       </div>

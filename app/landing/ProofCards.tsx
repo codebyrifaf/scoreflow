@@ -205,11 +205,11 @@ export default function ProofCards() {
           <Reveal>
             <HeroCard
               eyebrow="Proof it's working"
-              title="See exactly what you're paying for."
+              title="Know Exactly Where Your Reviews Go"
               visual={<ReviewClicks />}
             >
-              Every guest is invited to review you. We count how many actually went —
-              and which platform they chose.
+              Track how many guests actually leave a review and which platforms they
+              choose.
             </HeroCard>
           </Reveal>
 
@@ -222,11 +222,11 @@ export default function ProofCards() {
           <Reveal delay={120}>
             <HeroCard
               eyebrow="Not just that something's wrong"
-              title="Know which dish is the problem."
+              title="Know Exactly What's Wrong"
               visual={<ByDish />}
             >
-              Your till tells us what was on the order, so a poor score is tied to the
-              food it was actually about. Guests aren&apos;t asked anything extra.
+              See which dish is behind a poor score. Your till links feedback to what the
+              guest ordered; with no extra questions.
             </HeroCard>
           </Reveal>
         </div>
@@ -235,28 +235,28 @@ export default function ProofCards() {
         <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {[
             [
-              "An email in seconds",
-              "A poor score reaches you with the table, the order and what went wrong.",
+              "Instant alerts",
+              "Get instant alerts with the table number, order and reason behind every poor score.",
             ],
             [
-              "A list of what needs fixing",
-              "Unhappy guests stay in one place until you mark them resolved.",
+              "Fix What Matters",
+              "Keep unhappy guests in one place until each issue is resolved.",
             ],
             [
-              "Ten seconds, no typing",
-              "A score out of ten and a couple of one-tap reasons — so guests finish it.",
+              "Feedback In Seconds",
+              "Guests rate their meal out of 10 and a couple of one tap reasons. Quick and effortless.",
             ],
             [
-              "Turn a bad night into a regular",
-              "An unhappy guest can leave a number. Ring them before they reach for their phone.",
+              "Win Back Guests",
+              "Guests can leave their number so you can put things right. Ring them before they reach for their phone.",
             ],
             [
-              "Several venues, one view",
-              "Compare locations side by side. Each manager sees only their own.",
+              "Every Venue, One View",
+              "Compare locations side by side, with each manager seeing only their own venue.",
             ],
             [
-              "Private by default",
-              "Your guests' feedback is yours. ScoreFlow staff can't read it — by design.",
+              "Private By Design",
+              "Your guest feedback stays yours. ScoreFlow staff can't access it.",
             ],
           ].map(([title, copy], i) => (
             <Reveal key={title} delay={i * 90}>

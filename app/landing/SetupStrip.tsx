@@ -255,7 +255,7 @@ export default function SetupStrip({ qr }: { qr: QrMatrix }) {
           <div className="max-w-2xl">
             <p className="text-[14px] font-medium text-[#64748B]">Setting up</p>
             <h2 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-[44px]">
-              LIVE TONIGHT. NOTHING TO BUY
+              Live Tonight. Nothing To Buy.
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-[#64748B]">
               Print the kit, place a card on each table and start collecting feedback
